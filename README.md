@@ -71,6 +71,8 @@ The formal argument and the paper use different intermediate estimates in places
 
 [Clarke, Hochberg and Hurlbert, Question 4.1 (1997)](https://glennhurlbert.github.io/Papers/PDTGPPpub.pdf#page=9) asked a general question about Class 0 Kneser graphs. This answers one case. It leaves the general problem and the separate two-pebbling question open.
 
+Hurlbert and Seddiq proved the analogous uniqueness result for the Petersen graph K(5,2). For each fixed target, the only unsolvable distribution of nine pebbles places one pebble on every other vertex. The result appears as [Claim A in the proof of Lemma 16, p. 172](https://glennhurlbert.github.io/Papers/TPCpub.pdf#page=11) of *On the Target Pebbling Conjecture* (2024). The [10 May 2021 preprint (v2, p. 11)](https://arxiv.org/pdf/2011.10623v2#page=11) already contains the claim.
+
 | Source | Reported upper bound on this graph |
 | --- | ---: |
 | [Adauto et al., LATIN 2024, Theorem 8](https://doi.org/10.1007/978-3-031-55601-2_4) | 141 |
