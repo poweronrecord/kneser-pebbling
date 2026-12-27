@@ -1,0 +1,8 @@
+.lake/
+.venv/
+__pycache__/
+.DS_Store
+export.txt
+/checks/stress
+/checks/test_configurations
+/checks/batch-*.txt

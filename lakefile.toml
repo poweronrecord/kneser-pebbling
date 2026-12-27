@@ -1,0 +1,6 @@
+name = "Kneser126"
+version = "0.1.0"
+defaultTargets = ["Kneser"]
+
+[[lean_lib]]
+name = "Kneser"

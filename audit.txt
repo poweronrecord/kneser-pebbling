@@ -1,0 +1,34 @@
+@[reducible] def Kneser.Vertex : Type :=
+Fin 126
+def Kneser.label : Vertex → Nat :=
+fun v => masks[↑v]
+def Kneser.Adj : Vertex → Vertex → Prop :=
+fun u v => label u &&& label v = 0
+@[reducible] def Kneser.Config : Type :=
+Vertex → Nat
+def Kneser.total : Config → Nat :=
+fun p => (List.map p (List.finRange 126)).sum
+def Kneser.transfer : Config → Vertex → Vertex → Config :=
+fun p u v w => (if w = u then p w - 2 else p w) + if w = v then 1 else 0
+inductive Kneser.Step : Config → Config → Prop
+number of parameters: 1
+constructors:
+Kneser.Step.move : ∀ {p : Config} (u v : Vertex), Adj u v → 2 ≤ p u → Step p (transfer p u v)
+inductive Kneser.Solvable : Vertex → Config → Prop
+number of parameters: 1
+constructors:
+Kneser.Solvable.done : ∀ {r : Vertex} {p : Config}, 1 ≤ p r → Solvable r p
+Kneser.Solvable.step : ∀ {r : Vertex} {p q : Config}, Step p q → Solvable r q → Solvable r p
+def Kneser.Guarantees : Nat → Prop :=
+fun n => ∀ (r : Vertex) (p : Config), total p = n → Solvable r p
+def Kneser.ExactPebblingNumber : Nat → Prop :=
+fun n => Guarantees n ∧ ∀ (m : Nat), m < n → ¬Guarantees m
+def Kneser.locked : Vertex → Config :=
+fun r x => if x = r then 0 else 1
+label_range : ∀ (x : Nat), (∃ v, label v = x) ↔ x < 512 ∧ weight9 x = 4
+Scope.edge_iff : ∀ (u v : Vertex), Adj u v ↔ Scope.separated u v
+Scope.play_iff : ∀ (r : Vertex) (p : Config), Solvable r p ↔ ∃ k q, Scope.Record k p q ∧ 0 < q r ∧ k < total p
+Final.exactly_one : ∀ (r : Vertex) (p : Config), total p = 125 ∧ ¬Solvable r p ↔ p = locked r
+Final.exact126 : ExactPebblingNumber 126
+'Kneser.Final.exactly_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kneser.Final.exact126' depends on axioms: [propext, Classical.choice, Quot.sound]
