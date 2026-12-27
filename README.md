@@ -4,6 +4,8 @@
 
 [Read the nine-page proof](Kneser-pebbling.pdf) · [Inspect the final theorems](Kneser/Final.lean#L237-L270) · [Check the game rules](Kneser/Model.lean) · [View the audit](audit.txt)
 
+<img align="right" width="172" src="the-frozen-position.png" alt="The frozen position, with an empty target at the centre and 125 pebbles in four distance layers.">
+
 **Fix a target. With 125 pebbles, there is exactly one way to lose.** Leave the target empty and put one pebble on each of the other 125 vertices. Every other distribution of that size can reach the target.
 
 The pebbling number follows immediately. If 126 pebbles could lose, removing any one pebble would leave the unique losing position. The original position would have a pair on a graph otherwise occupied everywhere except the target. That pair can travel along a shortest path to the target, a contradiction. Thus **$\pi(K(9,4))=126$**.
@@ -11,6 +13,8 @@ The pebbling number follows immediately. If 126 pebbles could lose, removing any
 ## The game
 
 The 126 vertices are the four-element subsets of a nine-element set. Two vertices are neighbours when the subsets are disjoint. A move consumes two pebbles at a vertex and creates one at a neighbour. A win means a legal sequence can put at least one pebble on the chosen target. The target may be occupied from the start.
+
+The emblem shows the losing position. The open mouth is the empty target. Two eyes, two cheeks and a chin mark its five neighbours. The three rings hold 20, 40 and 60 pebbles, one for each vertex at distances two, three and four.
 
 ## A human-directed AI investigation
 
